@@ -66,6 +66,32 @@ Fatal error: Cannot override final method Product::getSku() in C:\Users\ASUS\dci
 `getSku()` is declared `final` in `Product`, so no subclass is allowed to
 replace it. PHP stops with this error before the program runs.
 
+
+## Question 3: Polymorphism
+
+**Run:** `cd q3-polymorphism`, then `php index.php`
+
+**Output:**
+```
+Amount: GHS 200.00 | MTN Mobile Money | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | GCB Bank Transfer | Fee: GHS 3.50 | Total: GHS 203.50
+Total fees: GHS 10.50
+Caught: Invalid mobile money number: 12345
+```
+
+**How checkout() gives different results:** `checkout()` accepts any
+`PaymentMethod` and calls `getName()` and `getFee()` on it. Each class has its
+own version of these methods, and PHP runs the one belonging to the actual
+object while the program runs.
+
+**Adding a gift voucher:** I would add a new class, such as `GiftVoucher`,
+that implements `PaymentMethod` with its own `getName()` and `getFee()`. I
+would not need to change `checkout()`, the interface or the other classes.
+
+
+
 ## AI Statement
 
 I used Claude to help with setup, errors
