@@ -91,6 +91,46 @@ that implements `PaymentMethod` with its own `getName()` and `getFee()`. I
 would not need to change `checkout()`, the interface or the other classes.
 
 
+## Question 4: Abstraction
+
+**Run:** `cd q4-abstraction`, then `php index.php`
+
+**Output:**
+```
+ID,Name,Score
+10000001,Ama,85
+10000002,Kofi,72
+10000003,Esi,91
+Records: 3. Generated on 2026-12-29
+
+Saved to output/lab-scores.csv
+
+# Lab Scores
+
+| ID | Name | Score |
+| --- | --- | --- |
+| 10000001 | Ama | 85 |
+| 10000002 | Kofi | 72 |
+| 10000003 | Esi | 91 |
+
+Records: 3. Generated on 2026-12-29
+
+Saved to output/lab-scores.md
+
+Caught: Cannot instantiate abstract class ReportExporter
+```
+
+**final vs abstract:** `export()` is `final` because the steps (header, rows,
+footer) must be the same for every exporter. `formatHeader()` and
+`formatRow()` are `abstract` because each format writes them differently, so
+every subclass has to supply its own.
+
+**Interface, abstract class and trait:** `Exportable` is the contract saying
+what an exporter can do, and `saveReport()` depends only on it.
+`ReportExporter` holds the shared data and the export steps, and cannot be
+instantiated. `Timestampable` is a reusable piece of code, `stamp()`, that can
+be added to any class.
+
 
 ## AI Statement
 
