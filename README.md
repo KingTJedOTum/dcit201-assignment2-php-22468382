@@ -37,6 +37,35 @@ can be written: once, and never again.
 must never change. `$scores` is private because it has to change when courses
 are added, but only through `addScore()`, which checks each score first.
 
+## Question 2: Inheritance
+
+**Run:** `cd q2-inheritance`, then `php index.php`
+
+**Output:**
+```
+Jasmine Rice 5kg (FD-001) - GHS 120.00, expires 2027-06-30
+Fresh Milk 1L (FD-002) - GHS 18.50, expires 2026-11-15
+Electric Kettle (EL-001) - GHS 150.00, warranty 12 months
+Galaxy A15 (PH-001) - GHS 2000.00, warranty 24 months, 128GB storage
+Rice expired: No
+Milk expired: Yes
+After 10% discount: Galaxy A15 (PH-001) - GHS 1800.00, warranty 24 months, 128GB storage
+SmartPhone is a Product: Yes
+Parent of SmartPhone: ElectronicItem
+Parent of ElectronicItem: Product
+```
+
+**$this->name vs $this->sku:** `$name` is protected, so `Product` and all its
+subclasses, including `SmartPhone`, can use it. `$sku` is private, so only
+code inside `Product` can use it. Subclasses get the SKU through `getSku()`.
+
+**Overriding getSku():**
+```
+Fatal error: Cannot override final method Product::getSku() in C:\Users\ASUS\dcit201-assignment2-php-22468382\q2-inheritance\FoodItem.php on line 28
+```
+`getSku()` is declared `final` in `Product`, so no subclass is allowed to
+replace it. PHP stops with this error before the program runs.
+
 ## AI Statement
 
 I used Claude to help with setup, errors
